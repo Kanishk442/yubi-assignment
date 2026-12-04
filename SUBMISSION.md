@@ -5,7 +5,7 @@ GitHub Repository Link: https://github.com/Kanishk442/yubi-assignment
 Target Commit Hash: fef0b1799706a2ef45cde2dbda74e61109171046
 
 ## 1. Problem Definition
-Institutional fixed-income platforms require deterministic valuation across heterogeneous debt instruments—ranging from sovereign bullet bonds to amortizing, callable, and irregular-stub corporate debentures. Small discrepancies in day-count conventions, business-day adjustments, or root-finding tolerances cause multi-basis-point pricing drift and settlement disputes. Furthermore, primary issuance and secondary desk quoting require quantifying **price elasticity of demand** to measure how institutional order-book notional responds to clean-price shifts[cite: 1].
+Institutional fixed-income platforms require deterministic valuation across heterogeneous debt instruments—ranging from sovereign bullet bonds to amortizing, callable, and irregular-stub corporate debentures. Small discrepancies in day-count conventions, business-day adjustments, or root-finding tolerances cause multi-basis-point pricing drift and settlement disputes. Furthermore, primary issuance and secondary desk quoting require quantifying **price elasticity of demand** to measure how institutional order-book notional responds to clean-price shifts.
 
 ## 2. Solution Approach with Usecase
 From an institutional desk user's perspective, the workflow executes in four deterministic steps:
@@ -46,5 +46,5 @@ The engine exposes a strongly typed Python SDK (`BondPricingEngine.price_bond` a
 * **10x Scale Bottleneck & Remediation:** At 10x–100x throughput (e.g., real-time tick repricing across 50,000 ISINs), per-tick date arithmetic becomes the primary CPU bottleneck. Remediation: cache static cash-flow time vectors (`cf_times`) keyed by `(isin, settlement_date)` and pack homogeneous instruments into a 2D padded matrix `(N_bonds, Max_CFs)` evaluated via a single BLAS `gemv` call.
 
 ## 8. AI Assistance Audit Log (Mandatory)
-* **Tools Utilized:** Gemini AI engineering assistant for boilerplate scaffolding, test fixture generation, and day-count edge-case verification[cite: 3].
+* **Tools Utilized:** Gemini AI engineering assistant for boilerplate scaffolding, test fixture generation, and day-count edge-case verification.
 * **Diagnosed AI Flaw & Fix:** During initial generation of `30/360_US` day-count logic in `conventions.py`, the AI omitted the ISDA/PSA February end-of-month rule (where `D1` is February 28/29 and `D2` is February 28/29, requiring `D2` to be adjusted to 30 *before* setting `D1` to 30). Without this check, `year_fraction(2025-02-28, 2025-03-31)` computed `31/360` instead of `30/360`. We diagnosed this via an explicit EOM unit test and corrected the conditional ordering in `year_fraction()`.
