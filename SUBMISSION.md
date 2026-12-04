@@ -1,8 +1,8 @@
 Submission Header: Problem 1 - High-Precision Bond Pricing Engine
-Candidate Name: [Candidate Full Name]
-Institution & Roll Identifier: VIT | [College Roll Number]
-GitHub Repository Link: [GitHub Repository URL]
-Target Commit Hash: [Target Commit SHA]
+Candidate Name: Kanishk Tomar
+Institution & Roll Identifier: VIT Bhopal | 23BCE10588
+GitHub Repository Link: [[GitHub Repository URL]](https://github.com/Kanishk442/yubi-assignment)
+Target Commit Hash: 5852b39585239c5952fca32d69338242cc564592
 
 ## 1. Problem Definition
 Institutional fixed-income platforms require deterministic valuation across heterogeneous debt instruments—ranging from sovereign bullet bonds to amortizing, callable, and irregular-stub corporate debentures. Small discrepancies in day-count conventions, business-day adjustments, or root-finding tolerances cause multi-basis-point pricing drift and settlement disputes. Furthermore, primary issuance and secondary desk quoting require quantifying **price elasticity of demand** to measure how institutional order-book notional responds to clean-price shifts.
